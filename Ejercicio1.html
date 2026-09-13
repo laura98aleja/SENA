@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Figuras</title>
+</head>
+<body>
+
+    <h2>Resultado:</h2>
+    <p id="resultado"></p>
+
+    <script type="text/javascript">
+
+        function calcularFigura() {
+            let opcion = prompt(
+                "Seleccione una figura:\n1. Triángulo\n2. Rectángulo\n3. Cuadrado\n4. Círculo"
+            );
+
+            let resultado = "";
+
+            switch (opcion) {
+                case "1":
+                    let a = parseFloat(prompt("Lado a:"));
+                    let b = parseFloat(prompt("Base b:"));
+                    let c = parseFloat(prompt("Lado c:"));
+                    let h = parseFloat(prompt("Altura h:"));
+
+                    let perimetroTri = a + b + c;
+                    let areaTri = (b * h) / 2;
+
+                    resultado = "Triángulo<br>Perímetro: " + perimetroTri + "<br>Área: " + areaTri;
+                    break;
+
+                case "2":
+                    let base = parseFloat(prompt("Base:"));
+                    let altura = parseFloat(prompt("Altura:"));
+
+                    resultado = "Rectángulo<br>Perímetro: " + (2 * (base + altura)) +
+                                "<br>Área: " + (base * altura);
+                    break;
+
+                case "3":
+                    let lado = parseFloat(prompt("Lado:"));
+
+                    resultado = "Cuadrado<br>Perímetro: " + (4 * lado) +
+                                "<br>Área: " + (lado * lado);
+                    break;
+
+                case "4":
+                    let r = parseFloat(prompt("Radio:"));
+
+                    resultado = "Círculo<br>Perímetro: " + (2 * Math.PI * r) +
+                                "<br>Área: " + (Math.PI * r * r);
+                    break;
+
+                default:
+                    resultado = "Opción no válida";
+            }
+
+            document.getElementById("resultado").innerHTML = resultado;
+        }
+
+        calcularFigura();
+
+    </script>
+
+</body>
+</html>

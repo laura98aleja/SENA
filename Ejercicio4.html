@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio4</title>
+</head>
+<body>
+
+    <button onclick="ejercicio4()">Ejecutar Ejercicio 4</button>
+    
+<script>
+    function ejercicio4() {
+    let personas = [];
+
+    function agregarPersona() {
+        if (personas.length >= 6) {
+            alert("⚠️ Ya se registraron 6 personas");
+            return;
+        }
+
+        let persona = {
+            nombre: prompt("Nombre:"),
+            cedula: prompt("Cédula:"),
+            nacimiento: prompt("Fecha de nacimiento:"),
+            correo: prompt("Correo:"),
+            ciudadRes: prompt("Ciudad de residencia:"),
+            ciudadOri: prompt("Ciudad de origen:"),
+            canciones: []
+        };
+
+        for (let i = 0; i < 3; i++) {
+            let artista = prompt("Artista canción " + (i + 1));
+            let titulo = prompt("Título canción " + (i + 1));
+
+            persona.canciones.push({ artista, titulo });
+        }
+
+        personas.push(persona);
+        alert("✅ Persona registrada");
+    }
+
+    function mostrarPersona() {
+        let pos = parseInt(prompt("Ingrese posición (0 a " + (personas.length - 1) + "):"));
+
+        if (isNaN(pos) || pos < 0 || pos >= personas.length) {
+            alert("❌ Posición inválida");
+            return;
+        }
+
+        let p = personas[pos];
+
+        let info =
+            "Nombre: " + p.nombre +
+            "\nCédula: " + p.cedula +
+            "\nNacimiento: " + p.nacimiento +
+            "\nCorreo: " + p.correo +
+            "\nCiudad residencia: " + p.ciudadRes +
+            "\nCiudad origen: " + p.ciudadOri +
+            "\nCanciones:";
+
+        p.canciones.forEach(c => {
+            info += "\n- " + c.artista + " - " + c.titulo;
+        });
+
+        alert(info);
+    }
+
+    let opcion;
+
+    do {
+        opcion = prompt(
+            "MENÚ\n1. Agregar persona\n2. Mostrar persona\n3. Salir"
+        );
+
+        switch (opcion) {
+            case "1":
+                agregarPersona();
+                break;
+            case "2":
+                mostrarPersona();
+                break;
+        }
+
+    } while (opcion !== "3");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio3</title>
+</head>
+<body>
+    
+    <button onclick="ejercicio3()">Ejecutar Ejercicio 3</button>
+
+    <script>
+    function ejercicio3() {
+    let v1 = [];
+    let v2 = [];
+
+    function llenarVector(nombre) {
+        let vector = [];
+
+        for (let i = 0; i < 5; i++) {
+            let num;
+
+            do {
+                num = parseInt(prompt(`Ingrese número ${i + 1} para ${nombre} (ascendente):`));
+
+                if (isNaN(num)) {
+                    alert("❌ Ingrese un número válido");
+                } else if (i > 0 && num < vector[i - 1]) {
+                    alert("❌ Debe ser mayor o igual al anterior");
+                    num = null;
+                }
+
+            } while (num === null || isNaN(num));
+
+            vector.push(num);
+        }
+
+        return vector;
+    }
+
+    v1 = llenarVector("Vector 1");
+    v2 = llenarVector("Vector 2");
+
+    let mezcla = v1.concat(v2);
+    mezcla.sort((a, b) => a - b);
+
+    alert("Vector mezclado:\n" + mezcla.join(" - "));
+}
+</script>
+
+</body>
+</html>
